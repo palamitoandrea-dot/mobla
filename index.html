@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c8553d">
+  <title>MÖBLÅ · idle tycoon di mobili</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪑</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- Parte fissa in alto: testata e negozio restano sempre visibili -->
+  <div class="parte-fissa">
+  <!-- Testata: nome e soldi -->
+  <header class="testata">
+    <div class="marchio">MÖBLÅ<span>mobili da montare (più o meno)</span></div>
+    <div class="cassaforte">
+      <div class="soldi" id="soldi">0 kr</div>
+      <div class="al-secondo" id="alSecondo">0 kr/s</div>
+    </div>
+  </header>
+
+  <!-- Il negozio è sempre visibile: è la parte "da video" -->
+  <section class="negozio" id="negozio" aria-label="Negozio">
+    <div class="etichetta-zona">SHOWROOM</div>
+    <div class="showroom" id="showroom"></div>
+    <div class="ingresso">INGRESSO</div>
+    <div class="banco-cassa" id="bancoCassa">
+      <span class="cassiere">🧑‍💼</span>
+      <div class="barra mini"><div id="barraCassa"></div></div>
+      <span class="scritta-cassa">CASSA</span>
+    </div>
+    <div id="clienti"></div>
+    <div class="info-negozio" id="infoNegozio"></div>
+  </section>
+  </div>
+
+  <nav class="schede">
+    <button class="scheda-btn attiva" data-scheda="filiera">🏭 Filiera</button>
+    <button class="scheda-btn" data-scheda="upgrade">🛠️ Upgrade <span class="badge" id="badgeUpgrade" hidden>0</span></button>
+  </nav>
+
+  <main>
+    <!-- Scheda Filiera: bosco → segheria → falegnameria → magazzino -->
+    <section class="scheda attiva" id="scheda-filiera">
+      <div class="card bosco">
+        <button class="albero" id="albero" aria-label="Taglia legna">🌲</button>
+        <div class="bosco-info">
+          <h2>Bosco</h2>
+          <div class="grande"><span id="legna">0</span> 🪵</div>
+          <div class="piccolo" id="legnaInfo">Tocca l'albero!</div>
+          <div class="boscaioli" id="boscaioli"></div>
+        </div>
+      </div>
+
+      <div class="riga-macchine">
+        <div class="card macchina" id="segheria" role="button" tabindex="0" aria-label="Segheria">
+          <h3>🪚 Segheria</h3>
+          <div class="ricetta" id="ricettaSegheria"></div>
+          <div class="barra"><div id="barraSegheria"></div></div>
+          <div class="stato-macchina" id="statoSegheria"></div>
+          <div class="scorta"><span id="assi">0</span> <span id="iconaAssi"></span></div>
+        </div>
+        <div class="card macchina" id="falegnameria" role="button" tabindex="0" aria-label="Falegnameria">
+          <h3>🔨 Falegnameria</h3>
+          <div class="ricetta" id="ricettaFalegnameria"></div>
+          <div class="barra"><div id="barraFalegnameria"></div></div>
+          <div class="stato-macchina" id="statoFalegnameria"></div>
+          <div class="scelta-prodotto" id="sceltaProdotto"></div>
+        </div>
+      </div>
+
+      <div class="card magazzino">
+        <h3>📦 Magazzino <span class="capienza" id="capienza">0/8</span></h3>
+        <div class="barra"><div id="barraMagazzino"></div></div>
+        <div class="scorte" id="scorteMagazzino"></div>
+      </div>
+      <p class="suggerimento">Suggerimento: tocca anche segheria e falegnameria per accelerarle.</p>
+    </section>
+
+    <!-- Scheda Upgrade -->
+    <section class="scheda" id="scheda-upgrade">
+      <div id="listaUpgrade" class="lista-upgrade"></div>
+      <div class="card impostazioni">
+        <h3>⚙️ Partita</h3>
+        <div id="statistiche" class="piccolo"></div>
+        <button class="btn-reset" id="btnReset">Ricomincia da zero</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="effetti" aria-hidden="true"></div>
+  <div id="debug" hidden></div>
+</div>
+</body>
+</html>

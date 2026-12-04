@@ -1,0 +1,300 @@
+/* style.css — stile di MÖBLÅ.
+   Palette nostra: crema, terracotta, verde salvia e legno. Niente blu-giallo. */
+
+:root {
+  --crema: #f6efe4;
+  --carta: #fffaf2;
+  --terracotta: #c8553d;
+  --terracotta-scuro: #a2402b;
+  --salvia: #7f9c80;
+  --salvia-chiaro: #dfe8dc;
+  --legno: #a8723f;
+  --legno-chiaro: #ecd9bf;
+  --inchiostro: #2f2a26;
+  --tenue: #7b6f64;
+  --bordo: #e3d6c3;
+  --ombra: 0 2px 0 rgba(47, 42, 38, .08), 0 6px 16px rgba(47, 42, 38, .07);
+  --raggio: 16px;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #e9dfcf;
+  color: var(--inchiostro);
+  font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button { font: inherit; color: inherit; touch-action: manipulation; }
+
+#app {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--crema);
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  box-shadow: 0 0 40px rgba(47, 42, 38, .12);
+}
+
+/* ---------- Testata ---------- */
+.parte-fissa {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--crema);
+  padding-bottom: 2px;
+}
+.testata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--terracotta);
+  color: var(--carta);
+}
+.marchio { font-weight: 900; font-size: 24px; letter-spacing: 2px; line-height: 1; }
+.marchio span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .3px; opacity: .8; margin-top: 4px; }
+.cassaforte { text-align: right; }
+.soldi { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.al-secondo { font-size: 12px; opacity: .85; font-variant-numeric: tabular-nums; }
+.rimbalzo { animation: rimbalzo .35s ease-out; }
+@keyframes rimbalzo { 40% { transform: scale(1.18); } }
+
+/* ---------- Negozio ---------- */
+.negozio {
+  position: relative;
+  height: 200px;
+  margin: 10px 16px 0;
+  border-radius: var(--raggio);
+  overflow: hidden;
+  border: 2px solid var(--bordo);
+  box-shadow: var(--ombra);
+  /* pavimento a quadri di legno chiaro */
+  background:
+    repeating-conic-gradient(#efe2cd 0 25%, #f5ebdb 0 50%) 0 0 / 28px 28px;
+}
+.etichetta-zona {
+  position: absolute; top: 6px; left: 10px;
+  font-size: 10px; font-weight: 800; letter-spacing: 2px; color: var(--tenue);
+}
+.showroom {
+  position: absolute; top: 22px; left: 8px; right: 8px;
+  display: flex; gap: 6px;
+}
+.posto {
+  flex: 1 1 0; min-width: 0;
+  height: 70px;
+  background: var(--carta);
+  border: 2px solid var(--legno-chiaro);
+  border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.posto.vuoto { background: transparent; border-style: dashed; color: var(--tenue); }
+.posto .mobile { font-size: 28px; line-height: 1; height: 32px; display: flex; align-items: center; }
+.posto .mobile .icona-svg { width: 32px; height: 32px; }
+.cartellino { text-align: center; line-height: 1.1; margin-top: 3px; width: 100%; padding: 0 2px; }
+.cartellino b {
+  display: block; font-size: 9px; letter-spacing: .5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cartellino span { font-size: 10px; font-weight: 800; color: var(--terracotta); }
+.posto.arrivato { animation: arrivato .4s ease-out; }
+@keyframes arrivato { 0% { transform: scale(.7); } 70% { transform: scale(1.06); } }
+
+.ingresso {
+  position: absolute; left: 0; bottom: 8px;
+  background: var(--salvia); color: white;
+  font-size: 9px; font-weight: 800; letter-spacing: 1px;
+  padding: 4px 8px 4px 6px; border-radius: 0 8px 8px 0;
+}
+.banco-cassa {
+  position: absolute; right: 10px; bottom: 12px;
+  width: 74px; height: 54px;
+  background: var(--legno); color: var(--carta);
+  border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .15);
+}
+.cassiere { font-size: 20px; line-height: 1; margin-top: -18px; }
+.scritta-cassa { font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+.info-negozio {
+  position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+  font-size: 10px; color: var(--tenue); white-space: nowrap;
+}
+
+/* Clienti */
+.cliente {
+  position: absolute; top: 0; left: 0;
+  width: 32px; height: 32px;
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+  z-index: 2;
+}
+.cliente .faccia { font-size: 26px; line-height: 32px; display: block; text-align: center; }
+.cliente.cammina .faccia { animation: passo .35s ease-in-out infinite alternate; }
+@keyframes passo { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-3px) rotate(4deg); } }
+.cliente .porta { position: absolute; right: -8px; bottom: -2px; font-size: 14px; }
+.cliente .porta .icona-svg { width: 16px; height: 16px; }
+.cliente .fumetto { position: absolute; left: 50%; top: -16px; transform: translateX(-50%); font-size: 15px; }
+.cliente.arrabbiato .faccia { filter: saturate(1.4) hue-rotate(-15deg); }
+
+/* ---------- Schede ---------- */
+.schede { display: flex; gap: 8px; margin: 14px 16px 0; }
+.scheda-btn {
+  flex: 1; padding: 11px 8px;
+  border: 2px solid var(--bordo); border-radius: 12px;
+  background: var(--carta); font-weight: 800; cursor: pointer;
+  position: relative;
+}
+.scheda-btn.attiva { background: var(--inchiostro); color: var(--carta); border-color: var(--inchiostro); }
+.badge {
+  position: absolute; top: -7px; right: -5px;
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  background: var(--terracotta); color: white; font-size: 12px; line-height: 22px;
+}
+.scheda { display: none; padding: 12px 16px 0; }
+.scheda.attiva { display: block; }
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--carta);
+  border: 2px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--ombra);
+}
+h2, h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; }
+.piccolo { font-size: 12px; color: var(--tenue); }
+.icona-svg { width: 1.25em; height: 1.25em; vertical-align: -0.3em; }
+
+/* Bosco */
+.bosco { display: flex; align-items: center; gap: 14px; background: var(--salvia-chiaro); border-color: #c9d6c4; }
+.albero {
+  flex: none;
+  width: 104px; height: 104px;
+  border-radius: 50%;
+  border: 0;
+  background: radial-gradient(circle at 50% 40%, #fff 0, #cfe0c9 70%);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .08), var(--ombra);
+  font-size: 64px; line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.albero:active { transform: scale(.94); }
+.albero.scossa { animation: scossa .25s ease-out; }
+@keyframes scossa { 25% { transform: rotate(-8deg) scale(.95); } 60% { transform: rotate(6deg); } }
+.grande { font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.boscaioli { font-size: 18px; margin-top: 4px; letter-spacing: -2px; min-height: 4px; }
+
+/* Macchine */
+.riga-macchine { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.macchina { cursor: pointer; touch-action: manipulation; margin-bottom: 12px; transition: border-color .2s; }
+.macchina.premuta { animation: premuta .18s ease-out; }
+@keyframes premuta { 50% { transform: scale(.96); } }
+.macchina.ferma .barra div { background: var(--bordo); }
+.macchina.allarme { border-color: var(--terracotta); }
+.macchina.allarme .stato-macchina { color: var(--terracotta); font-weight: 800; }
+.ricetta { font-size: 14px; font-weight: 700; margin-bottom: 8px; white-space: nowrap; }
+.stato-macchina { font-size: 11px; color: var(--tenue); margin-top: 6px; min-height: 2.6em; }
+.scorta { font-size: 16px; font-weight: 800; margin-right: 10px; white-space: nowrap; }
+
+.barra { height: 10px; background: #efe5d6; border-radius: 6px; overflow: hidden; }
+.barra div { height: 100%; width: 0; background: var(--salvia); border-radius: 6px; }
+.barra.mini { width: 54px; height: 6px; background: rgba(0, 0, 0, .2); }
+.barra.mini div { background: var(--carta); }
+#barraMagazzino.pieno { background: var(--terracotta); }
+
+.scelta-prodotto { display: flex; gap: 6px; margin-top: 6px; }
+.btn-prodotto {
+  flex: 1; padding: 5px 2px;
+  border: 2px solid var(--bordo); border-radius: 10px; background: white;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.btn-prodotto .ico { font-size: 18px; line-height: 1; }
+.btn-prodotto.attivo { border-color: var(--salvia); background: var(--salvia-chiaro); }
+.btn-prodotto.bloccato { opacity: .45; cursor: not-allowed; }
+.btn-prodotto.bloccato .nome::after { content: ' 🔒'; }
+
+.magazzino h3 { display: flex; justify-content: space-between; }
+.capienza { color: var(--tenue); font-variant-numeric: tabular-nums; }
+.scorte { margin-top: 8px; display: flex; flex-wrap: wrap; }
+.suggerimento { font-size: 12px; color: var(--tenue); text-align: center; margin: 4px 0 0; }
+
+/* ---------- Upgrade ---------- */
+.lista-upgrade { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.upgrade {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 10px 12px; text-align: left;
+  background: var(--carta); border: 2px solid var(--bordo); border-radius: 14px;
+  cursor: pointer; opacity: .6;
+}
+.upgrade.disponibile { opacity: 1; border-color: var(--salvia); box-shadow: var(--ombra); }
+.upgrade.massimo { opacity: .5; }
+.upgrade:disabled { cursor: default; }
+.upgrade.comprato { animation: premuta .25s ease-out; }
+.upg-emoji { font-size: 28px; flex: none; width: 36px; text-align: center; }
+.upg-testo { flex: 1; min-width: 0; }
+.upg-testo b { display: block; font-size: 14px; }
+.upg-testo small { display: block; font-size: 12px; color: var(--tenue); }
+.upg-lato { flex: none; text-align: right; }
+.upg-livello { display: block; font-size: 11px; color: var(--tenue); }
+.upg-costo { display: block; font-weight: 900; font-size: 15px; color: var(--terracotta); font-variant-numeric: tabular-nums; }
+
+.btn-reset {
+  margin-top: 10px; width: 100%; padding: 10px;
+  border-radius: 12px; border: 2px solid var(--terracotta);
+  background: transparent; color: var(--terracotta); font-weight: 800; cursor: pointer;
+}
+.btn-reset.conferma { background: var(--terracotta); color: white; }
+
+/* ---------- Effetti ---------- */
+#effetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+.volante {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-weight: 900; font-size: 20px;
+  color: var(--inchiostro);
+  text-shadow: 0 2px 0 var(--carta), 0 0 6px var(--carta);
+  animation: vola .9s ease-out forwards;
+  white-space: nowrap;
+}
+.volante.soldi { color: var(--terracotta); font-size: 22px; }
+.volante.piccolo { font-size: 16px; }
+.volante.livello { color: var(--salvia); }
+@keyframes vola {
+  0% { opacity: 0; transform: translate(-50%, -30%) scale(.6); }
+  15% { opacity: 1; transform: translate(-50%, -60%) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -220%) scale(1); }
+}
+
+/* ---------- Debug ---------- */
+#debug {
+  position: fixed; left: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 60;
+  font-size: 12px;
+}
+#debug button {
+  display: block; width: 100%; margin-top: 4px; padding: 6px 10px;
+  border: 0; border-radius: 8px; background: var(--inchiostro); color: white; cursor: pointer;
+}
+#debug .pericolo { background: var(--terracotta); }
+#debug .debug-corpo { display: none; }
+#debug.aperto .debug-corpo { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cliente.cammina .faccia, .albero.scossa, .volante { animation-duration: .01s; }
+}
+
+/* Telefoni bassi: negozio un po' più compatto */
+@media (max-height: 680px) {
+  .negozio { height: 172px; }
+  .posto { height: 60px; }
+  .albero { width: 88px; height: 88px; font-size: 54px; }
+}
